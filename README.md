@@ -18,35 +18,35 @@
 
 ## Download
 
-Go to the [Releases](https://github.com/mcybtech/cal/releases) page to download the latest version.
+| Platform | Download | Notes |
+|----------|----------|-------|
+| 🪟 Windows 10/11 (64-bit) | [MCybTech.CAL.Setup.1.0.0.exe](https://github.com/mcybtech/cal/releases/download/v1.0.0/MCybTech.CAL.Setup.1.0.0.exe) | NSIS installer |
+| 🐧 Linux (x64) | [mcybtech-cal-1.0.0.tar.gz](https://github.com/mcybtech/cal/releases/download/v1.0.0/mcybtech-cal-1.0.0.tar.gz) | Portable archive |
 
-| Platform | File | Notes |
-|----------|------|-------|
-| Windows 10/11 (64-bit) | `MCybTech.CAL.Setup.1.0.0.exe` | NSIS installer |
-| Linux (x64) | `mcybtech-cal-1.0.0.tar.gz` | Portable archive |
+Or browse all releases: [github.com/mcybtech/cal/releases](https://github.com/mcybtech/cal/releases)
 
 ---
 
 ## Installation
 
-### Windows
+### 🪟 Windows
 
-1. Download `MCybTech.CAL.Setup.1.0.0.exe` from the [Releases](https://github.com/mcybtech/cal/releases) page
+1. Download **[MCybTech.CAL.Setup.1.0.0.exe](https://github.com/mcybtech/cal/releases/download/v1.0.0/MCybTech.CAL.Setup.1.0.0.exe)**
 2. Run the installer and follow the on-screen steps
 3. If Windows SmartScreen appears, click **More info** → **Run anyway**
-   > This prompt appears because the application is not code-signed with a paid certificate. The application is safe to run.
+   > This prompt appears because the application does not have a paid code-signing certificate. The application is safe to run.
 4. Launch **MCybTech CAL** from the Start Menu or Desktop shortcut
 
-### Linux
+### 🐧 Linux
 
-1. Download `mcybtech-cal-1.0.0.tar.gz` from the [Releases](https://github.com/mcybtech/cal/releases) page
-2. Extract and run:
+1. Download **[mcybtech-cal-1.0.0.tar.gz](https://github.com/mcybtech/cal/releases/download/v1.0.0/mcybtech-cal-1.0.0.tar.gz)**
+2. Open a terminal in your Downloads folder and run:
    ```bash
    tar -xzf mcybtech-cal-1.0.0.tar.gz
    cd mcybtech-cal-1.0.0
    ./mcybtech-cal
    ```
-   > If you get a permission error, run `chmod +x mcybtech-cal` first, then `./mcybtech-cal`
+   > If you see a permission error on the first run, execute `chmod +x mcybtech-cal` and try again.
 
 ---
 
@@ -107,6 +107,7 @@ This project is licensed under the [MIT License](LICENSE).
 
 ---
 
-## Author
+## Contact
 
 **MCybTech**
+For questions, feedback, or issues: [mcybtech@gmail.com](mailto:mcybtech@gmail.com)
