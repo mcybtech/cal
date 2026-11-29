@@ -1,0 +1,368 @@
+/* 100% Offline Local Font Stack — Zero External Requests */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --bg-primary: #f8fafc;
+    --bg-secondary: #f1f5f9;
+    --bg-card: #ffffff;
+    --bg-input: #ffffff;
+    --border: #94a3b8;
+    --text-primary: #020617;
+    --text-secondary: #0f172a;
+    --text-muted: #334155;
+  }
+
+  .dark {
+    color-scheme: dark;
+    --bg-primary: #060a12;
+    --bg-secondary: #0a0f1e;
+    --bg-card: #0d1526;
+    --bg-input: #111c30;
+    --border: #1e293b;
+    --text-primary: #f1f5f9;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+  }
+
+  * {
+    border-color: var(--border);
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Monospace for all code, IDs, commands */
+  code, pre, .mono {
+    font-family: 'Consolas', 'Cascadia Code', 'Courier New', monospace;
+  }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #94a3b8;
+    border-radius: 3px;
+  }
+  .dark ::-webkit-scrollbar-thumb {
+    background: #1e293b;
+  }
+}
+
+@layer components {
+  /* Input base */
+  .input-base {
+    @apply w-full bg-[var(--bg-input)] border border-[var(--border)] text-[var(--text-primary)] 
+           rounded-lg px-3.5 py-2 text-sm placeholder-[var(--text-muted)]
+           focus:outline-none focus:ring-2 focus:ring-brand-600 focus:border-transparent
+           transition-all duration-150;
+  }
+
+  /* Alias used throughout the app */
+  .input {
+    @apply w-full bg-[var(--bg-input)] border border-[var(--border)] text-[var(--text-primary)]
+           rounded-lg px-3.5 py-2 text-sm placeholder-[var(--text-muted)]
+           focus:outline-none focus:ring-2 focus:ring-brand-600 focus:border-transparent
+           transition-all duration-150;
+  }
+
+  /* Select dropdowns */
+  select.input {
+    @apply bg-[var(--bg-input)] text-[var(--text-primary)];
+  }
+
+  .input-mono {
+    @apply input-base font-mono text-xs;
+  }
+
+  /* Card */
+  .card {
+    @apply bg-[var(--bg-card)] border border-[var(--border)] rounded-xl shadow-sm;
+  }
+
+  /* High contrast adaptive badges */
+  .sid-badge {
+    @apply inline-flex items-center px-2 py-0.5 rounded text-xs font-mono font-bold
+           bg-brand-100 text-brand-900 border border-brand-300
+           dark:bg-brand-900/60 dark:text-brand-300 dark:border-brand-700;
+  }
+
+  /* Severity badges — high contrast in both light & dark mode */
+  .badge-critical {
+    @apply inline-flex items-center px-2 py-0.5 rounded text-xs font-bold
+           bg-red-100 text-red-900 border border-red-300
+           dark:bg-red-900/60 dark:text-red-400 dark:border-red-800;
+  }
+  .badge-high {
+    @apply inline-flex items-center px-2 py-0.5 rounded text-xs font-bold
+           bg-orange-100 text-orange-950 border border-orange-300
+           dark:bg-orange-900/60 dark:text-orange-400 dark:border-orange-800;
+  }
+  .badge-medium {
+    @apply inline-flex items-center px-2 py-0.5 rounded text-xs font-bold
+           bg-amber-100 text-amber-950 border border-amber-300
+           dark:bg-amber-900/60 dark:text-amber-400 dark:border-amber-800;
+  }
+  .badge-low {
+    @apply inline-flex items-center px-2 py-0.5 rounded text-xs font-bold
+           bg-sky-100 text-sky-950 border border-sky-300
+           dark:bg-sky-900/60 dark:text-cyan-400 dark:border-sky-800;
+  }
+  .badge-info {
+    @apply inline-flex items-center px-2 py-0.5 rounded text-xs font-bold
+           bg-slate-200 text-slate-900 border border-slate-300
+           dark:bg-slate-800/80 dark:text-slate-300 dark:border-slate-700;
+  }
+
+  /* Status badges */
+  .badge-success {
+    @apply inline-flex items-center px-2 py-0.5 rounded text-xs font-bold
+           bg-emerald-100 text-emerald-900 border border-emerald-300
+           dark:bg-emerald-900/60 dark:text-emerald-400 dark:border-emerald-800;
+  }
+  .badge-failed {
+    @apply inline-flex items-center px-2 py-0.5 rounded text-xs font-bold
+           bg-red-100 text-red-900 border border-red-300
+           dark:bg-red-900/60 dark:text-red-400 dark:border-red-800;
+  }
+  .badge-vulnerable {
+    @apply inline-flex items-center px-2 py-0.5 rounded text-xs font-bold
+           bg-orange-100 text-orange-950 border border-orange-300
+           dark:bg-orange-900/60 dark:text-orange-400 dark:border-orange-800;
+  }
+  .badge-pending {
+    @apply inline-flex items-center px-2 py-0.5 rounded text-xs font-bold
+           bg-slate-200 text-slate-800 border border-slate-300
+           dark:bg-slate-800/80 dark:text-slate-300 dark:border-slate-700;
+  }
+
+  /* Buttons */
+  .btn-primary {
+    @apply flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-xs font-bold
+           bg-brand-600 hover:bg-brand-500 text-white shadow-sm
+           transition-all duration-150 cursor-pointer
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply flex items-center justify-center gap-2 px-3.5 py-2 rounded-lg text-xs font-semibold
+           bg-[var(--bg-card)] hover:bg-[var(--bg-secondary)] text-[var(--text-primary)]
+           border border-[var(--border)] shadow-sm
+           transition-all duration-150 cursor-pointer;
+  }
+
+  .btn-ghost {
+    @apply flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold
+           text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-secondary)]
+           transition-all duration-150 cursor-pointer;
+  }
+
+  .section-header {
+    @apply text-xs font-bold uppercase tracking-wider text-[var(--text-secondary)] mb-2.5;
+  }
+}
+
+/* Animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(1deg); }
+}
+
+.globe-animate {
+  animation: float 8s ease-in-out infinite;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   HIGH-CONTRAST LIGHT MODE ENHANCEMENTS
+   Eliminates dim or washed-out text when switching between light and dark themes.
+───────────────────────────────────────────────────────────────────────────── */
+:root:not(.dark) .text-brand-400,
+:root:not(.dark) .text-brand-300 {
+  color: #0256cc !important;
+}
+:root:not(.dark) .text-green-400,
+:root:not(.dark) .text-green-300 {
+  color: #15803d !important;
+}
+:root:not(.dark) .text-red-400,
+:root:not(.dark) .text-red-300,
+:root:not(.dark) .text-red-200 {
+  color: #b91c1c !important;
+}
+:root:not(.dark) .text-orange-400 {
+  color: #c2410c !important;
+}
+:root:not(.dark) .text-amber-400 {
+  color: #b45309 !important;
+}
+:root:not(.dark) .text-cyan-400 {
+  color: #0369a1 !important;
+}
+:root:not(.dark) .text-slate-400 {
+  color: #475569 !important;
+}
+:root:not(.dark) .hover\:text-white:hover {
+  color: #020617 !important;
+}
+:root:not(.dark) .bg-red-950\/20 {
+  background-color: #fef2f2 !important;
+}
+:root:not(.dark) .border-red-500\/30,
+:root:not(.dark) .border-red-900\/30 {
+  border-color: #fca5a5 !important;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   FLAWLESS MULTI-PAGE PRINT STYLESHEET
+   Guarantees:
+   - Sidebar (<aside>), header, buttons, and underlying tables are 100% HIDDEN.
+   - ONLY the clean report paper is visible, starting from top of Page 1.
+   - Multi-page document flows across as many pages as needed without cutoff.
+   - All input borders, backgrounds, and buttons are stripped.
+───────────────────────────────────────────────────────────────────────────── */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm 15mm 12mm 15mm;
+  }
+
+  * {
+    overflow: visible !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  html, body, #root, #root > div, #root > div > div, main {
+    background: #ffffff !important;
+    color: #000000 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+    position: static !important;
+    display: block !important;
+    width: 100% !important;
+    font-size: 11pt !important;
+  }
+
+  /* 1. Strictly hide the sidebar, application header, and any background UI */
+  aside,
+  header,
+  nav,
+  button,
+  .print\:hidden {
+    display: none !important;
+    visibility: hidden !important;
+    height: 0 !important;
+    width: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* 2. Report modal must be static block without viewport clipping */
+  .report-modal {
+    position: static !important;
+    display: block !important;
+    visibility: visible !important;
+    overflow: visible !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    inset: auto !important;
+    z-index: auto !important;
+  }
+
+  .report-paper {
+    position: static !important;
+    display: block !important;
+    visibility: visible !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+  }
+
+  .report-paper * {
+    visibility: visible !important;
+  }
+
+  /* 4. Strip all input and textarea borders in print so it looks like a clean document */
+  input, textarea, select {
+    border: none !important;
+    background: transparent !important;
+    outline: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    color: #000000 !important;
+    font-size: inherit !important;
+    font-weight: inherit !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    resize: none !important;
+    white-space: pre-wrap !important;
+    word-break: break-word !important;
+  }
+
+  /* 5. Clean multi-page pagination — sections flow across pages, while individual cards/steps never split awkwardly */
+  .report-section {
+    break-inside: auto !important;
+    page-break-inside: auto !important;
+    display: block !important;
+  }
+
+  .report-item,
+  .report-step-card,
+  .report-finding-card,
+  .report-loot-card,
+  .report-evidence-card,
+  .report-scope-card,
+  tr {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    display: block !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+    margin-bottom: 0.75rem !important;
+  }
+
+  tr {
+    display: table-row !important;
+  }
+
+  h1, h2, h3, h4 {
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+    color: #0f172a !important;
+  }
+
+  pre, code {
+    background: #f8fafc !important;
+    color: #0f172a !important;
+    border: 1px solid #cbd5e1 !important;
+    white-space: pre-wrap !important;
+    word-break: break-all !important;
+  }
+}
