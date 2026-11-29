@@ -1,6 +1,6 @@
 # MCybTech CAL — Cybersecurity Assessment Ledger
 
-**MCybTech CAL** is an offline desktop application for conducting structured cybersecurity assessments. It provides a workspace to document findings, manage tools, track projects, and generate reports — entirely on your local machine with no data ever leaving your device.
+**MCybTech CAL** (Cybersecurity Assessment Ledger) is an offline desktop application for conducting structured cybersecurity assessments. It provides a workspace to document findings, manage tools, track projects, and generate reports — entirely on your local machine with no data ever leaving your device.
 
 ---
 
@@ -9,8 +9,8 @@
 - **Project Workspace** — Create and manage multiple cybersecurity assessment projects
 - **Tool Library** — Maintain a curated library of tools, commands, issues, and fixes
 - **Reports** — Generate and export structured assessment reports
-- **Encrypted Storage** — All data is encrypted at rest using ChaCha20 (256-bit)
-- **Auto-Lock on Exit** — Session ends automatically when the application is closed
+- **Encrypted Storage** — All data is encrypted at rest on your device
+- **Auto-Lock on Exit** — Session ends automatically when the application is closed; password required on every launch
 - **Dark / Light Mode** — Full theme support
 - **Offline First** — No internet connection required, no telemetry, no cloud sync
 
@@ -32,31 +32,21 @@ Go to the [Releases](https://github.com/mcybtech/cal/releases) page to download 
 ### Windows
 
 1. Download `MCybTech.CAL.Setup.1.0.0.exe` from the [Releases](https://github.com/mcybtech/cal/releases) page
-2. Run the installer
+2. Run the installer and follow the on-screen steps
 3. If Windows SmartScreen appears, click **More info** → **Run anyway**
-   > This prompt appears because the application is not code-signed. The application is safe to run.
-4. Follow the on-screen installation steps
-5. Launch **MCybTech CAL** from the Start Menu or Desktop shortcut
+   > This prompt appears because the application is not code-signed with a paid certificate. The application is safe to run.
+4. Launch **MCybTech CAL** from the Start Menu or Desktop shortcut
 
 ### Linux
 
 1. Download `mcybtech-cal-1.0.0.tar.gz` from the [Releases](https://github.com/mcybtech/cal/releases) page
-2. Extract the archive:
+2. Extract and run:
    ```bash
    tar -xzf mcybtech-cal-1.0.0.tar.gz
-   ```
-3. Navigate into the extracted folder:
-   ```bash
    cd mcybtech-cal-1.0.0
-   ```
-4. Make the binary executable (if needed):
-   ```bash
-   chmod +x mcybtech-cal
-   ```
-5. Run the application:
-   ```bash
    ./mcybtech-cal
    ```
+   > If you get a permission error, run `chmod +x mcybtech-cal` first, then `./mcybtech-cal`
 
 ---
 
@@ -65,13 +55,13 @@ Go to the [Releases](https://github.com/mcybtech/cal/releases) page to download 
 ### Prerequisites
 
 - [Node.js](https://nodejs.org/) v18 or later
-- [npm](https://www.npmjs.com/) (included with Node.js)
+- npm (included with Node.js)
 
 ### Steps
 
 ```bash
 # Clone the repository
-git clone <repository-url>
+git clone https://github.com/mcybtech/cal.git
 cd cal
 
 # Install dependencies
@@ -80,14 +70,10 @@ npm install
 # Run in development mode
 npm run app
 
-# Build production release (Windows)
-npm run dist:win
-
-# Build production release (Linux)
-npm run dist:linux
-
-# Build both platforms
-npm run dist:all
+# Build production release
+npm run dist:win      # Windows
+npm run dist:linux    # Linux
+npm run dist:all      # Both platforms
 ```
 
 ---
@@ -101,16 +87,16 @@ npm run dist:all
 | Styling | [Tailwind CSS](https://tailwindcss.com/) |
 | Build | [Vite](https://vitejs.dev/) |
 | Icons | [Lucide React](https://lucide.dev/) |
-| Encryption | ChaCha20 (custom implementation, RFC 8439) |
+| Storage Encryption | ChaCha20 — RFC 8439 (256-bit key, random nonce per write) |
 
 ---
 
 ## Security
 
-- All user data is stored locally in your system's application data directory
-- Data is encrypted at rest using a ChaCha20 cipher with a per-device vault key
-- Session tokens are stored in `sessionStorage` and are cleared automatically on application exit
-- The application makes no outbound network requests at runtime
+- All data is stored locally in your system's application data directory
+- Data is encrypted at rest using ChaCha20 encryption (RFC 8439 standard, 256-bit key) — the same standard used in modern TLS and secure messaging protocols
+- Session is stored in memory only and cleared automatically when the application exits
+- The application makes zero outbound network requests at runtime
 - No analytics, no crash reporting, no telemetry of any kind
 
 ---
