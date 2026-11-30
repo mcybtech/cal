@@ -19,7 +19,7 @@
   "build": {
     "appId": "com.mcybtech.cal",
     "productName": "MCybTech CAL",
-    "copyright": "Copyright © 2026 MCybTech",
+    "copyright": "Copyright (c) 2026 MCybTech",
     "directories": {
       "output": "release"
     },
@@ -32,8 +32,10 @@
       "icon": "public/icon.ico",
       "target": [
         {
-          "target": "portable",
-          "arch": ["x64"]
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
         }
       ]
     },
@@ -45,21 +47,28 @@
       "createStartMenuShortcut": true,
       "deleteAppDataOnUninstall": false,
       "installerIcon": "public/icon.ico",
-      "uninstallerIcon": "public/icon.ico"
+      "uninstallerIcon": "public/icon.ico",
+      "artifactName": "MCybTech.CAL.Setup.${version}.${ext}"
     },
     "linux": {
       "target": [
         {
           "target": "AppImage",
-          "arch": ["x64"]
+          "arch": [
+            "x64"
+          ]
         },
         {
           "target": "deb",
-          "arch": ["x64"]
+          "arch": [
+            "x64"
+          ]
         },
         {
           "target": "tar.gz",
-          "arch": ["x64"]
+          "arch": [
+            "x64"
+          ]
         }
       ],
       "category": "Utility",
