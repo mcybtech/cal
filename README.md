@@ -2,6 +2,7 @@
 
 [![Release](https://img.shields.io/badge/Release-v1.0.0-2ea44f.svg)](https://github.com/mcybtech/cal/releases/tag/v1.0.0)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Terms of Use](https://img.shields.io/badge/Terms-User%20Agreement-orange.svg)](TERMS.md)
 [![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux-lightgrey.svg)](#downloads)
 
 **MCybTech CAL** is an offline desktop manual entry ledger built for cyber trainees, students, and security practitioners.
@@ -109,6 +110,14 @@ You can verify the integrity of your downloaded files using SHA-256:
 * **Tool Catalog (TID):** A personal command reference library with Tool IDs (`TID-001`, `TID-002`) to store tools, flags, and syntax so trainees never forget how to run them.
 * **PDF Report Generation:** Directly compile and export all documented project steps, findings, and evidence into a clean PDF assessment report.
 * **Offline Local Storage:** All records, credentials, and notes remain strictly on your local computer with zero network dependencies or cloud sync.
+
+---
+
+## Terms of Use & Authorized Usage
+
+MCybTech CAL is designed for educational documentation, lab exercises, CTFs, and authorized cybersecurity assessments. Users must only record work on systems where explicit permission has been granted.
+
+By downloading or using MCybTech CAL, you agree to the [Terms of Use & User Agreement](TERMS.md).
 
 ---
 
