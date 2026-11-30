@@ -1,3 +1,4 @@
+// MCybTech CAL — Main Electron Process
 const { app, BrowserWindow, Menu, session } = require('electron');
 const path = require('path');
 const fs = require('fs');
