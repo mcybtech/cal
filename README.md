@@ -16,41 +16,56 @@
 
 ---
 
-## Download
-
-| Platform | Download | Notes |
-|----------|----------|-------|
-| 🪟 Windows 10/11 (64-bit) | [MCybTech.CAL.Setup.1.0.0.exe](https://github.com/mcybtech/cal/releases/download/v1.0.0/MCybTech.CAL.Setup.1.0.0.exe) | NSIS installer |
-| 🐧 Linux (x64) | [mcybtech-cal-1.0.0.tar.gz](https://github.com/mcybtech/cal/releases/download/v1.0.0/mcybtech-cal-1.0.0.tar.gz) | Portable archive |
-
-Or browse all releases: [github.com/mcybtech/cal/releases](https://github.com/mcybtech/cal/releases)
-
----
-
-## Installation
+## Download & Install
 
 ### 🪟 Windows
 
-1. Download **[MCybTech.CAL.Setup.1.0.0.exe](https://github.com/mcybtech/cal/releases/download/v1.0.0/MCybTech.CAL.Setup.1.0.0.exe)**
-2. Run the installer and follow the on-screen steps
-3. If Windows SmartScreen appears, click **More info** → **Run anyway**
-   > This prompt appears because the application does not have a paid code-signing certificate. The application is safe to run.
+**Download:** [MCybTech.CAL.Setup.1.0.0.exe](https://github.com/mcybtech/cal/releases/download/v1.0.0/MCybTech.CAL.Setup.1.0.0.exe)
+
+**Steps:**
+1. Download the `.exe` installer above
+2. Double-click the installer and follow the on-screen steps
+3. If **Windows SmartScreen** appears → click **More info** → **Run anyway**
+   > This prompt appears because the app does not have a paid code-signing certificate. The application is completely safe.
 4. Launch **MCybTech CAL** from the Start Menu or Desktop shortcut
-
-### 🐧 Linux
-
-1. Download **[mcybtech-cal-1.0.0.tar.gz](https://github.com/mcybtech/cal/releases/download/v1.0.0/mcybtech-cal-1.0.0.tar.gz)**
-2. Open a terminal in your Downloads folder and run:
-   ```bash
-   tar -xzf mcybtech-cal-1.0.0.tar.gz
-   cd mcybtech-cal-1.0.0
-   ./mcybtech-cal
-   ```
-   > If you see a permission error on the first run, execute `chmod +x mcybtech-cal` and try again.
 
 ---
 
-## Build from Source
+### 🐧 Linux
+
+**Download:** [MCybTech-CAL-1.0.0.AppImage](https://github.com/mcybtech/cal/releases/download/v1.0.0/MCybTech-CAL-1.0.0.AppImage)
+
+**Steps:**
+1. Download the `.AppImage` file above
+2. Open a terminal where you saved the file and run:
+   ```bash
+   chmod +x MCybTech-CAL-1.0.0.AppImage
+   ./MCybTech-CAL-1.0.0.AppImage
+   ```
+3. The app will launch directly — no installation needed
+
+> **Note:** If your file manager shows a security warning when opening a downloaded file, this is a standard Linux warning for any downloaded executable. The application is safe. Use the terminal commands above to run it.
+
+> **Alternative (tar.gz):** If AppImage does not work on your distro, download [mcybtech-cal-1.0.0.tar.gz](https://github.com/mcybtech/cal/releases/download/v1.0.0/mcybtech-cal-1.0.0.tar.gz), extract it, and run the `mcybtech-cal` binary inside.
+
+---
+
+## All Releases
+
+Browse all downloads: [github.com/mcybtech/cal/releases](https://github.com/mcybtech/cal/releases)
+
+| Platform | File | Type |
+|----------|------|------|
+| 🪟 Windows 10/11 (64-bit) | MCybTech.CAL.Setup.1.0.0.exe | Installer |
+| 🐧 Linux (x64) | MCybTech-CAL-1.0.0.AppImage | Single-file app (recommended) |
+| 🐧 Linux (x64) | mcybtech-cal-1.0.0.tar.gz | Portable archive |
+
+---
+
+## For Developers — Build from Source
+
+> **Regular users do not need this section.** Use the download links above.
+> Source code is available on GitHub for review and transparency.
 
 ### Prerequisites
 
@@ -59,22 +74,47 @@ Or browse all releases: [github.com/mcybtech/cal/releases](https://github.com/mc
 
 ### Steps
 
+**Important:** Run these commands from your home directory, not inside an existing project folder.
+
 ```bash
-# Clone the repository
+# 1. Go to home directory first
+cd ~
+
+# 2. Clone the repository
 git clone https://github.com/mcybtech/cal.git
 cd cal
 
-# Install dependencies
+# 3. Install dependencies
 npm install
 
-# Run in development mode
-npm run app
+# 4. Approve esbuild (required for Vite builds on Linux)
+npm install-scripts approve esbuild
 
-# Build production release
-npm run dist:win      # Windows
-npm run dist:linux    # Linux
-npm run dist:all      # Both platforms
+# 5. Re-install to apply the approval
+npm install
 ```
+
+**Build for your platform:**
+
+#### 🪟 Windows (run on Windows)
+```bash
+npm run dist:win
+```
+Output: `release/MCybTech CAL Setup 1.0.0.exe`
+
+#### 🐧 Linux — AppImage (run on Linux)
+```bash
+npm run dist:linux:appimage
+```
+Output: `release/MCybTech-CAL-1.0.0.AppImage`
+
+#### 🐧 Linux — tar.gz (run on Linux)
+```bash
+npm run dist:linux
+```
+Output: `release/mcybtech-cal-1.0.0.tar.gz`
+
+> **Note:** `npm run app` is for active development only and requires the Vite dev server running in parallel. Do not use it to run the production app.
 
 ---
 
