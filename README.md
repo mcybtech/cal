@@ -17,8 +17,8 @@ MCybTech CAL is an offline desktop tool for cybersecurity professionals and asse
 ## How to Install & Run
 
 ### 🪟 Windows
-1. Download **[MCybTech.CAL.1.0.0.exe](https://github.com/mcybtech/cal/releases/download/v1.0.0/MCybTech.CAL.1.0.0.exe)**.
-2. Double-click the file to open immediately. No installation required.
+1. Download **[MCybTech.CAL.Setup.1.0.0.exe](https://github.com/mcybtech/cal/releases/download/v1.0.0/MCybTech.CAL.Setup.1.0.0.exe)**.
+2. Run the installer wizard to set up MCybTech CAL with Start Menu and Desktop shortcuts, plus clean uninstaller registration in Windows Settings.
 3. *Note:* If Windows SmartScreen displays a warning, click **More info** → **Run anyway**.
 
 ---
