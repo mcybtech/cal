@@ -9,7 +9,7 @@ MCybTech CAL is an offline desktop tool for cybersecurity professionals and asse
 | Platform | File | Type | How to Run |
 | :--- | :--- | :--- | :--- |
 | **Windows (64-bit)** | [MCybTech.CAL.1.0.0.exe](https://github.com/mcybtech/cal/releases/download/v1.0.0/MCybTech.CAL.1.0.0.exe) | Portable (.exe) | Double-click to launch directly. No install needed. |
-| **Linux (Debian / Ubuntu / Kali)** | [mcybtech-cal_1.0.0_amd64.deb](https://github.com/mcybtech/cal/releases/download/v1.0.0/mcybtech-cal_1.0.0_amd64.deb) | Package (.deb) | Double-click to install or run \sudo dpkg -i mcybtech-cal_1.0.0_amd64.deb\ |
+| **Linux (Debian / Ubuntu / Kali)** | [mcybtech-cal_1.0.0_amd64.deb](https://github.com/mcybtech/cal/releases/download/v1.0.0/mcybtech-cal_1.0.0_amd64.deb) | Package (.deb) | Double-click to install or run \sudo apt install -y ./mcybtech-cal_1.0.0_amd64.deb\ |
 | **Linux (Universal)** | [MCybTech-CAL-1.0.0.AppImage](https://github.com/mcybtech/cal/releases/download/v1.0.0/MCybTech-CAL-1.0.0.AppImage) | AppImage | Run \chmod +x MCybTech-CAL-1.0.0.AppImage\ then double-click to open. |
 | **Linux (Archive)** | [mcybtech-cal-1.0.0.tar.gz](https://github.com/mcybtech/cal/releases/download/v1.0.0/mcybtech-cal-1.0.0.tar.gz) | Archive (.tar.gz) | Extract and run \./mcybtech-cal\ |
 
@@ -26,7 +26,7 @@ MCybTech CAL is an offline desktop tool for cybersecurity professionals and asse
 1. Download **mcybtech-cal_1.0.0_amd64.deb**.
 2. Install via terminal:
    \\\ash
-   sudo dpkg -i mcybtech-cal_1.0.0_amd64.deb
+   sudo apt install -y ./mcybtech-cal_1.0.0_amd64.deb
    \\\
 3. Open **MCybTech CAL** from your system applications menu.
 
