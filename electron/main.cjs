@@ -1,7 +1,9 @@
 const { app, BrowserWindow, Menu, session } = require('electron');
 const path = require('path');
+const fs = require('fs');
 
-// Performance & Network Isolation: Suppress all Chromium background subsystems
+// Suppress benign internal Chromium X11/portal debug warnings in terminal
+app.commandLine.appendSwitch('log-level', '3');
 app.commandLine.appendSwitch('no-proxy-server');
 app.commandLine.appendSwitch('disable-background-networking');
 app.commandLine.appendSwitch('disable-component-update');
@@ -10,18 +12,38 @@ app.commandLine.appendSwitch('disable-sync');
 app.commandLine.appendSwitch('disable-speech-api');
 app.commandLine.appendSwitch('disable-breakpad');
 
-// Hardware Acceleration: Enable smooth 60fps GPU rendering
-app.commandLine.appendSwitch('enable-gpu-rasterization');
-app.commandLine.appendSwitch('enable-zero-copy');
+// On Linux / VMs without dedicated hardware GPU acceleration, avoid vaapi stalls
+if (process.platform === 'linux') {
+  app.disableHardwareAcceleration();
+}
 
-// Suppress benign internal Chromium X11/portal debug warnings in terminal
-app.commandLine.appendSwitch('log-level', '3');
+function resolveIndexPath() {
+  const possiblePaths = [
+    path.join(__dirname, '../dist/index.html'),
+    path.join(__dirname, 'dist/index.html'),
+    path.join(process.resourcesPath || '', 'app.asar/dist/index.html'),
+    path.join(process.resourcesPath || '', 'app/dist/index.html'),
+    path.join(app.getAppPath(), 'dist/index.html')
+  ];
+
+  for (const candidate of possiblePaths) {
+    if (fs.existsSync(candidate)) {
+      return candidate;
+    }
+  }
+  return path.join(__dirname, '../dist/index.html');
+}
 
 function createWindow() {
-  const windowIcon =
-    process.platform === 'win32'
-      ? path.join(__dirname, '../public/icon.ico')
-      : path.join(__dirname, '../public/icon-512.png');
+  let windowIcon;
+  const icoPath = path.join(__dirname, '../public/icon.ico');
+  const pngPath = path.join(__dirname, '../public/icon-512.png');
+
+  if (process.platform === 'win32' && fs.existsSync(icoPath)) {
+    windowIcon = icoPath;
+  } else if (fs.existsSync(pngPath)) {
+    windowIcon = pngPath;
+  }
 
   const mainWindow = new BrowserWindow({
     width: 1440,
@@ -44,22 +66,22 @@ function createWindow() {
 
   Menu.setApplicationMenu(null);
 
-  // Security Hardening: Deny auxiliary window spawning and popup windows
   mainWindow.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
 
-  // Security Hardening: Block in-app navigation away from application bundle
   mainWindow.webContents.on('will-navigate', (event, url) => {
     if (url !== mainWindow.webContents.getURL()) {
       event.preventDefault();
     }
   });
 
-  // Security Hardening: Block webview tag creation
   mainWindow.webContents.on('will-attach-webview', (event) => {
     event.preventDefault();
   });
 
-  mainWindow.loadFile(path.join(__dirname, '../dist/index.html'));
+  const targetFile = resolveIndexPath();
+  mainWindow.loadFile(targetFile).catch((err) => {
+    console.error('Failed to load application view:', err);
+  });
 
   mainWindow.once('ready-to-show', () => {
     mainWindow.show();
@@ -69,29 +91,29 @@ function createWindow() {
     if (!mainWindow.isDestroyed() && !mainWindow.isVisible()) {
       mainWindow.show();
     }
-  }, 500);
+  }, 300);
 }
 
-// Air-gap session firewall: block all non-local requests
 app.whenReady().then(() => {
-  session.defaultSession.clearCache().catch(() => {});
-  session.defaultSession.webRequest.onBeforeRequest((details, callback) => {
-    const url = details.url;
-    if (
-      url.startsWith('file:') ||
-      url.startsWith('devtools:') ||
-      url.startsWith('data:') ||
-      url.startsWith('blob:') ||
-      url.startsWith('chrome:')
-    ) {
-      callback({ cancel: false });
-    } else {
-      callback({ cancel: true });
-    }
-  });
+  if (session.defaultSession) {
+    session.defaultSession.clearCache().catch(() => {});
+    session.defaultSession.webRequest.onBeforeRequest((details, callback) => {
+      const url = details.url;
+      if (
+        url.startsWith('file:') ||
+        url.startsWith('devtools:') ||
+        url.startsWith('data:') ||
+        url.startsWith('blob:') ||
+        url.startsWith('chrome:')
+      ) {
+        callback({ cancel: false });
+      } else {
+        callback({ cancel: true });
+      }
+    });
+  }
 });
 
-// Single instance lock
 const gotTheLock = app.requestSingleInstanceLock();
 if (!gotTheLock) {
   app.quit();
