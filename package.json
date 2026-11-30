@@ -10,11 +10,10 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
-    "app": "electron .",
-    "dist:exe": "vite build && electron-builder --win",
-    "dist:win": "vite build && electron-builder --win",
-    "dist:linux": "vite build && electron-builder --linux",
-    "dist:linux:appimage": "vite build && electron-builder --linux AppImage",
+    "dist:win:portable": "vite build && electron-builder --win portable",
+    "dist:win:setup": "vite build && electron-builder --win nsis",
+    "dist:win": "vite build && electron-builder --win portable",
+    "dist:linux": "vite build && electron-builder --linux AppImage deb tar.gz",
     "dist:all": "vite build && electron-builder -wl"
   },
   "build": {
@@ -33,10 +32,6 @@
       "icon": "public/icon.ico",
       "target": [
         {
-          "target": "nsis",
-          "arch": ["x64"]
-        },
-        {
           "target": "portable",
           "arch": ["x64"]
         }
@@ -45,7 +40,6 @@
     "nsis": {
       "oneClick": false,
       "perMachine": false,
-      "differentialPackage": false,
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
@@ -60,12 +54,16 @@
           "arch": ["x64"]
         },
         {
+          "target": "deb",
+          "arch": ["x64"]
+        },
+        {
           "target": "tar.gz",
           "arch": ["x64"]
         }
       ],
       "category": "Utility",
-      "maintainer": "MCybTech",
+      "maintainer": "MCybTech <mcybtech@gmail.com>",
       "icon": "public/icon-512.png"
     }
   },
@@ -83,22 +81,16 @@
     "@types/node": "^22.7.5",
     "@types/react": "^18.3.11",
     "@types/react-dom": "^18.3.1",
-    "@typescript-eslint/eslint-plugin": "^8.73.0",
-    "@typescript-eslint/parser": "^8.73.0",
-    "@vitejs/plugin-react": "^4.3.2",
+    "@typescript-eslint/eslint-plugin": "^8.25.0",
+    "@typescript-eslint/parser": "^8.25.0",
+    "@vitejs/plugin-react": "^4.3.4",
     "autoprefixer": "^10.4.20",
     "electron": "^45.4.1",
     "electron-builder": "^26.18.0",
-    "eslint": "^9.39.5",
-    "eslint-plugin-security": "^4.2.1",
+    "eslint": "^9.21.0",
     "postcss": "^8.4.47",
     "tailwindcss": "^3.4.14",
     "typescript": "^5.6.3",
     "vite": "^6.4.6"
-  },
-  "overrides": {
-    "undici": "^6.21.1",
-    "esbuild": "^0.25.0",
-    "minimatch": "^11.0.9"
   }
 }
