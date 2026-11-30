@@ -4,7 +4,16 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux-lightgrey.svg)](#downloads)
 
-**MCybTech CAL** is an offline desktop application designed for security professionals and assessment teams. It provides a local workspace to document assessment findings, catalog penetration testing tools, manage assessment workflows, and generate reports. All data remains strictly on your local computer.
+**MCybTech CAL** is an offline desktop manual entry ledger built for cyber trainees, students, and security practitioners.
+
+During lab exercises, CTFs, and security assessments, trainees often struggle to remember the steps they took, the tool parameters they executed, and how they discovered vulnerabilities. MCybTech CAL provides a structured offline workspace to manually log every engagement step-by-step using sequential tracking IDs:
+* **`PID` (Project IDs):** Initialize and track assessments with clear engagement scoping (`PID-001`, `PID-002`).
+* **`SID` (Step IDs):** Record every execution step, tool used, target asset, and exact command syntax so you never lose your testing trail (`SID-001`, `SID-002`).
+* **`FID` (Finding IDs):** Document observed vulnerabilities with severity ratings and remediation notes (`FID-001`, `FID-002`).
+* **`EID` (Evidence IDs):** Store proof-of-concept terminal outputs and screenshots linked directly to steps or findings (`EID-001`, `EID-002`).
+* **`TID` (Tool IDs):** Save custom penetration testing commands, flags, and syntax in a personal reference library (`TID-001`, `TID-002`).
+
+Once testing is complete, export everything directly into a structured PDF report. All data is encrypted and stored strictly on your local machine with no internet connection required.
 
 ---
 
@@ -93,10 +102,13 @@ You can verify the integrity of your downloaded files using SHA-256:
 
 ## Core Features
 
-* **Findings Ledger:** Track vulnerabilities, severity ratings, evidence, and remediation notes.
-* **Tool Catalog:** Organize custom security commands and penetration testing tool references.
-* **Assessment Reports:** Export structured assessment summaries directly to HTML and PDF formats.
-* **Offline Local Storage:** Assessments and configuration data are stored strictly on your local machine.
+* **Project Engagement Scoping (PID):** Initialize and organize assessments by Project ID (`PID-001`, `PID-002`) to keep client or lab engagements separated.
+* **Step-by-Step Execution Ledger (SID):** Log test steps with auto-assigned Step IDs (`SID-001`, `SID-002`), recording target assets, tool names, exact CLI syntax executed, and test outputs so trainees never forget their methodology.
+* **Vulnerability Register (FID):** Document discovered weaknesses using structured Finding IDs (`FID-001`, `FID-002`) with severity ratings, affected components, and remediation steps.
+* **Evidence Artifact Vault (EID):** Organize terminal proof-of-concepts, logs, and screenshots with unique Evidence IDs (`EID-001`, `EID-002`) linked directly to steps or findings.
+* **Tool Catalog (TID):** A personal command reference library with Tool IDs (`TID-001`, `TID-002`) to store tools, flags, and syntax so trainees never forget how to run them.
+* **PDF Report Generation:** Directly compile and export all documented project steps, findings, and evidence into a clean PDF assessment report.
+* **Offline Local Storage:** All records, credentials, and notes remain strictly on your local computer with zero network dependencies or cloud sync.
 
 ---
 
