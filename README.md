@@ -18,6 +18,36 @@ Once testing is complete, export everything directly into a structured PDF repor
 
 ---
 
+## Screenshots
+
+> Screenshots taken from a live demo session using sample lab data. No real-world targets or company data are shown.
+
+**Login Screen**
+![Login Screen](screenshots/06-login-screen.jpg)
+*Sign-in screen shown on first launch. Set a local User ID and password — stored offline only.*
+
+**Dashboard**
+![Dashboard Overview](screenshots/01-dashboard-overview.jpg)
+*Dashboard showing active project count, total execution steps logged, findings, and all assessment projects at a glance.*
+
+**Project Entry**
+![Project Entry Form](screenshots/02-project-entry-form.jpg)
+*New assessment form — define project name, target IP/subnet, platform, assessment type, scope, and engagement objectives.*
+
+**Pentest Workspace (Steps)**
+![Pentest Workspace](screenshots/03-pentest-workspace-steps.jpg)
+*Step-by-step execution ledger. Each SID entry records the tool name, target, exact command, and outcome.*
+
+**Reports & History**
+![Reports and History](screenshots/04-reports-and-history.jpg)
+*All projects listed with status. Open any project to view or edit the PDF report, or export a full JSON backup.*
+
+**Settings & Profile**
+![Settings Profile](screenshots/05-settings-profile.jpg)
+*Account settings — configure display name, professional role tag, credentials, and appearance preferences.*
+
+---
+
 ## Downloads
 
 | Platform | File | Type | Details |
