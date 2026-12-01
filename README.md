@@ -14,7 +14,7 @@ During lab exercises, CTFs, and security assessments, trainees often struggle to
 * **`EID` (Evidence IDs):** Store proof-of-concept terminal outputs and screenshots linked directly to steps or findings (`EID-001`, `EID-002`).
 * **`TID` (Tool IDs):** Save custom penetration testing commands, flags, and syntax in a personal reference library (`TID-001`, `TID-002`).
 
-Once testing is complete, export everything directly into a structured PDF report. All data is encrypted and stored strictly on your local machine with no internet connection required.
+Once testing is complete, export everything directly into a structured PDF report. All data is  stored strictly on your local machine with no internet connection required.
 
 ---
 
