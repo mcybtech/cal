@@ -20,31 +20,46 @@ Once testing is complete, export everything directly into a structured PDF repor
 
 ## Screenshots
 
-> Screenshots taken from a live demo session using sample lab data. No real-world targets or company data are shown.
+> Screenshots taken from a live demo session using sample lab data. No real-world targets or company data are shown. Click any image to view full size.
 
-**Login Screen**
-![Login Screen](screenshots/06-login-screen.jpg)
-*Sign-in screen shown on first . Set a local User ID and password the image shown here is after sign-up  — stored offline only.*
-
-**Dashboard**
-![Dashboard Overview](screenshots/01-dashboard-overview.jpg)
-*Dashboard showing active project count, total execution steps logged, findings, and all assessment projects at a glance.*
-
-**Project Entry**
-![Project Entry Form](screenshots/02-project-entry-form.jpg)
-*New assessment form — define project name, target IP/subnet, platform, assessment type, scope, and engagement objectives.*
-
-**Pentest Workspace (Steps)**
-![Pentest Workspace](screenshots/03-pentest-workspace-steps.jpg)
-*Step-by-step execution ledger. Each SID entry records the tool name, target, exact command, and outcome.*
-
-**Reports & History**
-![Reports and History](screenshots/04-reports-and-history.jpg)
-*All projects listed with status. Open any project to view or edit the PDF report, or export a full JSON backup.*
-
-**Settings & Profile**
-![Settings Profile](screenshots/05-settings-profile.jpg)
-*Account settings — configure display name, professional role tag, credentials, and appearance preferences.*
+<table>
+  <tr>
+    <td width="50%" valign="top" align="center">
+      <img src="https://img.shields.io/badge/01-Login%20Screen-0284c7.svg" alt="01 - Login Screen" /><br/><br/>
+      <img src="screenshots/06-login-screen.jpg" width="100%" alt="Login Screen" /><br/>
+      <sub><em>Sign-in screen shown on first launch. Set a local User ID and password (the image shown here is after sign-up) — stored offline only.</em></sub>
+    </td>
+    <td width="50%" valign="top" align="center">
+      <img src="https://img.shields.io/badge/02-Dashboard-2ea44f.svg" alt="02 - Dashboard" /><br/><br/>
+      <img src="screenshots/01-dashboard-overview.jpg" width="100%" alt="Dashboard Overview" /><br/>
+      <sub><em>Dashboard showing active project count, total execution steps logged, findings, and all assessment projects at a glance.</em></sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top" align="center">
+      <img src="https://img.shields.io/badge/03-Project%20Entry-2563eb.svg" alt="03 - Project Entry" /><br/><br/>
+      <img src="screenshots/02-project-entry-form.jpg" width="100%" alt="Project Entry Form" /><br/>
+      <sub><em>New assessment form — define project name, target IP/subnet, platform, assessment type, scope, and engagement objectives.</em></sub>
+    </td>
+    <td width="50%" valign="top" align="center">
+      <img src="https://img.shields.io/badge/04-Pentest%20Workspace%20(Steps)-0891b2.svg" alt="04 - Pentest Workspace (Steps)" /><br/><br/>
+      <img src="screenshots/03-pentest-workspace-steps.jpg" width="100%" alt="Pentest Workspace" /><br/>
+      <sub><em>Step-by-step execution ledger. Each SID entry records the tool name, target, exact command, and outcome.</em></sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top" align="center">
+      <img src="https://img.shields.io/badge/05-Reports%20%26%20History-orange.svg" alt="05 - Reports &amp; History" /><br/><br/>
+      <img src="screenshots/04-reports-and-history.jpg" width="100%" alt="Reports and History" /><br/>
+      <sub><em>All projects listed with status. Open any project to view or edit the PDF report, or export a full JSON backup.</em></sub>
+    </td>
+    <td width="50%" valign="top" align="center">
+      <img src="https://img.shields.io/badge/06-Settings%20%26%20Profile-7c3aed.svg" alt="06 - Settings &amp; Profile" /><br/><br/>
+      <img src="screenshots/05-settings-profile.jpg" width="100%" alt="Settings Profile" /><br/>
+      <sub><em>Account settings — configure display name, professional role tag, credentials, and appearance preferences.</em></sub>
+    </td>
+  </tr>
+</table>
 
 ---
 
