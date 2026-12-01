@@ -115,15 +115,11 @@ You can verify the integrity of your downloaded files using SHA-256:
 
 | File | SHA-256 Checksum |
 | :--- | :--- |
-| `MCybTech.CAL.Setup.1.0.0.exe` | `62bc0bbf63cb2f7eb9625dbfb3a665e0238a5ea6c5dc000d13735251293fa7f5` |
+
 | `mcybtech-cal_1.0.0_amd64.deb` | `712973ad93c6d27950d3dccacef75c9c74b47cd3aab32c99f6b4fa6468df70e3` |
-| `mcybtech-cal-1.0.0.tar.gz` | `ed691d5aba25c445e19e454243d33be51a5bdefa7207469ecd118a6b4982e964` |
 
 **Verification Commands:**
-* **Windows (PowerShell):**
-  ```powershell
-  Get-FileHash .\MCybTech.CAL.Setup.1.0.0.exe -Algorithm SHA256
-  ```
+
 * **Linux:**
   ```bash
   sha256sum mcybtech-cal_1.0.0_amd64.deb
