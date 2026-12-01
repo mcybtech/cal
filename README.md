@@ -115,7 +115,6 @@ You can verify the integrity of your downloaded files using SHA-256:
 
 | File | SHA-256 Checksum |
 | :--- | :--- |
-
 | `mcybtech-cal_1.0.0_amd64.deb` | `712973ad93c6d27950d3dccacef75c9c74b47cd3aab32c99f6b4fa6468df70e3` |
 
 **Verification Commands:**

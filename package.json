@@ -10,10 +10,9 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
-    "dist:win:portable": "vite build && electron-builder --win portable",
     "dist:win:setup": "vite build && electron-builder --win nsis",
-    "dist:win": "vite build && electron-builder --win portable",
-    "dist:linux": "vite build && electron-builder --linux AppImage deb tar.gz",
+    "dist:win": "vite build && electron-builder --win nsis",
+    "dist:linux": "vite build && electron-builder --linux deb tar.gz",
     "dist:all": "vite build && electron-builder -wl"
   },
   "build": {
@@ -52,12 +51,6 @@
     },
     "linux": {
       "target": [
-        {
-          "target": "AppImage",
-          "arch": [
-            "x64"
-          ]
-        },
         {
           "target": "deb",
           "arch": [
