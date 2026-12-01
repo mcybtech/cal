@@ -24,7 +24,7 @@ Once testing is complete, export everything directly into a structured PDF repor
 
 **Login Screen**
 ![Login Screen](screenshots/06-login-screen.jpg)
-*Sign-in screen shown on first launch. Set a local User ID and password — stored offline only.*
+*Sign-in screen shown on first . Set a local User ID and password the image shown here is after sign-up  — stored offline only.*
 
 **Dashboard**
 ![Dashboard Overview](screenshots/01-dashboard-overview.jpg)
